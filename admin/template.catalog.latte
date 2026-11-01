@@ -15,8 +15,8 @@
         <div class="space-y-4">
             <h1 class="leading-none text-6xl font-bold">{text('template.catalog')}</h1>
 
-            <div id="index" n:if="!empty($catalog)" class="grid md:grid-cols-3 gap-4 sm:grid-cols-2 grid-cols-1">
-                {if canEditAsSuperAdmin()}
+            <div n:if="!empty($catalog)">
+                <div id="index" class="grid md:grid-cols-3 gap-4 sm:grid-cols-2 grid-cols-1">
                     {foreach $catalog as $key => $template}
                         <div class="card bg-base-100 shadow-sm">
                             <div class="card-body">
@@ -39,43 +39,47 @@
                                 <p>
                                     {isset($template['description']) ? $template['description'] : ""}
                                 </p>
-                                <div class="card-actions">
-                                    {if ! $template['model']}
-                                        <form class="block w-full" method="POST" ts-req="{path('BASE_PATH') . 'admin/template/add'}" ts-data="package={$template['package']}" ts-target="target">
-                                            {csrf()}
+                                {if canEditAsSuperAdmin()}
+                                    <div class="card-actions">
+                                        {if ! $template['model']}
+                                            <form class="block w-full" method="POST" ts-req="{path('BASE_PATH') . 'admin/template/add'}" ts-data="package={$template['package']}" ts-target="target">
+                                                {csrf()}
                                             {button
-                                                class:'btn btn-block btn-primary shadow-none',
-                                                type:confirm,
-                                                name:'template_install',
-                                                text:text('button.install'),
-                                                value:$key,
-                                                id:$key,
-                                                placeholder:$template['extra']['ivy']['name'] ?? $template['package']
-                                            }
-                                        </form>
-                                    {else}
-                                        <form class="block w-full" ts-req="{path('BASE_PATH') . 'admin/template/'.$template['model']->id.'/delete'}" ts-target="target" method="POST" enctype="multipart/form-data">
-                                            {csrf()}
+                                                    class:'btn btn-block btn-primary shadow-none',
+                                                    type:confirm,
+                                                    name:'template_install',
+                                                    text:text('button.install'),
+                                                    value:$key,
+                                                    id:$key,
+                                                    placeholder:$template['extra']['ivy']['name'] ?? $template['package']
+                                                }
+                                            </form>
+                                        {else}
+                                            <form class="block w-full" ts-req="{path('BASE_PATH') . 'admin/template/'.$template['model']->id.'/delete'}" ts-target="target" method="POST" enctype="multipart/form-data">
+                                                {csrf()}
                                             {button
-                                                class:'btn btn-block btn-soft btn-primary shadow-none',
-                                                type:confirm,
-                                                name:'template_install',
-                                                text:text('button.uninstall'),
-                                                value:$template['model']->id,
-                                                id:$template['model']->id,
-                                                placeholder:$template['model']->name
-                                            }
-                                        </form>
-                                    {/if}
-                                </div>
+                                                    class:'btn btn-block btn-soft btn-primary shadow-none',
+                                                    type:confirm,
+                                                    name:'template_install',
+                                                    text:text('button.uninstall'),
+                                                    value:$template['model']->id,
+                                                    id:$template['model']->id,
+                                                    placeholder:$template['model']->name
+                                                }
+                                            </form>
+                                        {/if}
+                                    </div>
+                                {/if}
                             </div>
                         </div>
                     {/foreach}
-                {/if}
+                </div>
+                <div class="py-4">
+                    {include file('include/pagination.latte'), pagination: $pagination}
+                </div>
             </div>
-            <div n:else class="text-center">
+            <div id="index" n:else class="text-center">
                 {text('template.none_available')}
             </div>
-
     </main>
 {/block}

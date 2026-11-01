@@ -4,7 +4,7 @@
     {if canEditAsSuperAdmin()}
         {include file('include/search.latte'),
         placeholder: text('plugin.search'),
-        target: '#index',
+        target: 'tbody',
         search: null
         }
     {/if}
@@ -30,7 +30,8 @@
                 </div>
             </div>
 
-            <div n:if="!$plugins->isEmpty()" class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 shadow shadow-lg shadow-base-300">
+
+            <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 shadow shadow-lg shadow-base-300">
                 <table class="table">
                     <thead>
                     <tr>
@@ -43,7 +44,7 @@
                         <th></th>
                     </tr>
                     </thead>
-                    <tbody>
+                    <tbody n:if="!$plugins->isEmpty()">
                     {foreach $plugins as $key => $plugin}
                         <tr>
                             <td>
@@ -106,10 +107,17 @@
                         </tr>
                     {/foreach}
                     </tbody>
+                    <tbody n:else>
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            {text('plugin.none_available')}
+                        </td>
+                    </tr>
+                    </tbody>
                 </table>
-            </div>
-            <div n:else class="text-center">
-                {text('plugin.none_installed')}
+                <div class="border-t border-base-content/5">
+                    {include file('include/pagination.latte'), pagination: $plugins->paginationState()}
+                </div>
             </div>
         </div>
     </main>
