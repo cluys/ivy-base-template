@@ -25,7 +25,7 @@
 
                 {* Previous *}
                 {if $pagination->hasPrevious()}
-                    <a class="join-item border border-base-content/5 btn btn-ghost btn-primary shadow-none btn-square" href="{queryUrl(['page' => $pagination->currentPage - 1])}">
+                    <a class="join-item border border-base-content/5 btn btn-ghost btn-primary shadow-none btn-square" href="{route(null, ['page' => $pagination->currentPage - 1])}">
                         {icon('feather/arrow-left.svg')|noescape}
                     </a>
                 {else}
@@ -36,14 +36,14 @@
 
                 {* Page numbers *}
                 {foreach $pagination->pages() as $page}
-                    <a class="join-item border border-base-content/5 btn shadow-none btn-square btn-ghost {if $page === $pagination->currentPage}btn-accent{else}btn-primary{/if}" href="{queryUrl(['page' => $page])}">
+                    <a class="join-item border border-base-content/5 btn shadow-none btn-square btn-ghost {if $page === $pagination->currentPage}btn-accent{else}btn-primary{/if}" href="{route(null, ['page' => $page])}">
                         {$page}
                     </a>
                 {/foreach}
 
                 {* Next *}
                 {if $pagination->hasNext()}
-                    <a class="join-item border border-base-content/5 btn btn-ghost btn-primary shadow-none btn-square" href="{queryUrl(['page' => $pagination->currentPage + 1])}">
+                    <a class="join-item border border-base-content/5 btn btn-ghost btn-primary shadow-none btn-square" href="{route(null, ['page' => $pagination->currentPage + 1])}">
                         {icon('feather/arrow-right.svg')|noescape}
                     </a>
                 {else}

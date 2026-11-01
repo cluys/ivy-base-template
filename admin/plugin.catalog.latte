@@ -49,7 +49,6 @@
                                                     type:confirm,
                                                     name:'plugin_install',
                                                     text:text('button.install'),
-                                                    value:$key,
                                                     id:$key,
                                                     placeholder:$plugin['extra']['ivy']['name'] ?? $plugin['package']
                                                 }
@@ -62,8 +61,7 @@
                                                     type:confirm,
                                                     name:'plugin_install',
                                                     text:text('button.uninstall'),
-                                                    value:$plugin['model']->id,
-                                                    id:$plugin['model']->id,
+                                                    id:$key,
                                                     placeholder:$plugin['model']->name
                                                 }
                                             </form>
