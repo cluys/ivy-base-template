@@ -38,6 +38,8 @@ Route::mount('/admin', function () {
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::post('/template/([a-z0-9_-]+)/delete', '\Ivy\Template\Presentation\Controller\TemplateController@delete')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
+    Route::get('/template/([a-z0-9_-]+)/status', '\Ivy\Template\Presentation\Controller\TemplateController@status')
+        ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::get('/template', '\Ivy\Template\Presentation\Controller\TemplateController@index')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     // -- SETTING index
