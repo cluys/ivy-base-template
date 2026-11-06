@@ -1,10 +1,10 @@
 {extends file('body.latte')}
 
 {define search}
-    {if canEditAsSuperAdmin()}
+    {if canEditAsAdmin()}
         {include file('include/search.latte'),
         placeholder: text('template.search'),
-        target: '#index',
+        target: 'tbody',
         search: null
         }
     {/if}
@@ -12,77 +12,99 @@
 
 {block main}
     <main class="grow p-4 w-full max-w-5xl mx-auto">
-        <form ts-req="{path('BASE_PATH') . 'admin/template/sync'}" ts-target="target" method="POST" enctype="multipart/form-data">
-            {csrf()}
+        <div class="space-y-4">
+            <h1 class="leading-none text-6xl font-bold">{text('template.templates')}</h1>
 
-            <div class="space-y-4">
-                <h1 class="leading-none text-6xl font-bold">{text('template.templates')}</h1>
-
-                <div class="w-full">
-                    <div role="alert" class="alert bg-neutral text-neutral-content alert-vertical sm:alert-horizontal">
-                        <div class="text-accent">
-                            {icon("feather/package.svg")|noescape}
-                        </div>
-                        <div>
-                            <h2 class="bold text-lg">Discover new templates</h2>
-                            <p>Browse the template catalog to discover beautiful templates.</p>
-                        </div>
-                        <div>
-                            <a href="{path('BASE_PATH') . 'admin/template/catalog'}" class="btn btn-primary shadow-none">{text('template.catalog')}</a>
-                        </div>
+            <div class="w-full">
+                <div role="alert" class="alert bg-neutral text-neutral-content alert-vertical sm:alert-horizontal">
+                    <div class="text-accent">
+                        {icon("feather/package.svg")|noescape}
+                    </div>
+                    <div>
+                        <h2 class="bold text-lg">Discover new templates</h2>
+                        <p>Browse the template catalog to discover beautiful templates.</p>
+                    </div>
+                    <div>
+                        <a href="{path('BASE_PATH') . 'admin/template/catalog'}" class="btn btn-primary shadow-none">{text('template.catalog')}</a>
                     </div>
                 </div>
+            </div>
 
-                <div n:if="!$templates->isEmpty()" class="overflow-x-auto rounded-box border border-base-content/5">
-                    <table class="table">
-                        <thead>
+            <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 shadow shadow-lg shadow-base-300">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th></th>
+                        <th>{text('template.name')}</th>
+                        <th>{text('template.description')}</th>
+                        <th>{text('template.version')}</th>
+                        <th>{text('template.type')}</th>
+                        <th>{text('template.status')}</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody n:if="!$templates->isEmpty()">
+                    {foreach $templates as $key => $template}
                         <tr>
-                            <th>{text('template.name')}</th>
-                            <th>{text('template.description')}</th>
-                            <th>{text('template.version')}</th>
-                            <th>{text('template.type')}</th>
-                            <th>{text('template.status')}</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {foreach $templates as $key => $template}
-                            <tr>
-                                <td>
-                                    <input type="hidden" name="template[{$key}][id]" value="1">
-                                    {$template->name}
-                                </td>
-                                <td>{$template->description}</td>
-                                <td>
+                            <td>
+                                {if canEditAsAdmin()}
+                                    {button type:switch, name:"template[$key][active]", value:$template->active}
+                                {else}
+                                    {if $template->active}
+                                        <div class="text-success">{icon("feather/check-square.svg")|noescape}</div>
+                                    {/if}
+                                {/if}
+                            </td>
+                            <td>
+                                <input type="hidden" name="template[{$key}][id]" value="1">
+                                {$template->name}
+                            </td>
+                            <td>{$template->description}</td>
+                            <td>
                                     <span class="badge badge-sm badge-soft badge-accent font-bold">
                                         {$template->version} - {$template->version_channel}
                                     </span>
-                                    {if $template->latest_version}
-                                        <span class="badge badge-sm badge-soft badge-warning font-bold">
+                                {if $template->latest_version}
+                                    <span class="badge badge-sm badge-soft badge-warning font-bold">
                                             {$template->latest_version} - {$template->latest_version_channel}
                                         </span>
+                                {/if}
+                            </td>
+                            <td>
+                                <div class="badge badge-sm badge-soft badge-info font-bold">
+                                    {$template->type}
+                                </div>
+                            </td>
+                            <td>
+                                <div class="badge badge-sm badge-soft badge-secondary font-bold">
+                                    {include file('include/status.latte'), status: $template->status, url: '/admin/template/'. $template->id.'/status'}
+                                </div>
+                            </td>
+                            <td class="text-right">
+                                <div class="join">
+                                    {if !$template->active && can('uninstall', $template)}
+                                        <form ts-req="{path('BASE_PATH') . 'admin/template/'.$template->id.'/delete'}" ts-target="target" method="POST" enctype="multipart/form-data">
+                                            {csrf()}
+                                                {button type:delete, name:"template[$key][delete]", value:$template->id, id:$template->id, placeholder:$template->name}
+                                        </form>
                                     {/if}
-                                </td>
-                                <td>
-                                    <div class="badge badge-sm badge-soft badge-info font-bold">
-                                        {$template->type}
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="badge badge-sm badge-soft badge-secondary font-bold">
-                                        {include file('include/status.latte'), status: $template->status, url: '/admin/template/'. $template->id.'/status'}
-                                    </div>
-                                </td>
+                                </div>
+                            </td>
                         </tr>
-                        {/foreach}
-                        </tbody>
-                    </table>
+                    {/foreach}
+                    </tbody>
+                    <tbody n:else>
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            {text('template.none_available')}
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="border-t border-base-content/5">
+                    {include file('include/pagination.latte'), pagination: $templates->paginationState()}
                 </div>
-
-                <div class="text-center">
-                    {button type:submit, text:text('button.update')}
-                </div>
-
             </div>
-        </form>
+        </div>
     </main>
 {/block}
