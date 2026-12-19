@@ -14,7 +14,7 @@ Route::mount('/admin', function () {
     // -- USER index
     Route::post('/user/sync', '\Ivy\User\Presentation\Controller\UserController@sync')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
-    Route::get('/user', '\Ivy\User\Presentation\Controller\UserController@index')
+    Route::get('/users', '\Ivy\User\Presentation\Controller\UserController@index')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     // -- PLUGIN index
     Route::get('/plugin/([a-z0-9_-]+)/settings', '\Ivy\Setting\Presentation\Controller\SettingController@index')
