@@ -48,11 +48,7 @@
                         <tr>
                             <td>
                                 {if canEditAsAdmin()}
-                                    {if $template->active}
-                                        {button type:switch, name:"template[$key][active]", value:$template->active}
-                                    {else}
-                                        {button type:"switch.confirm", name:"template[$key][active]", id:$template->id, text:"activate"}
-                                    {/if}
+                                    {button type:switch, name:"template[$key][active]", value:$template->active}
                                 {else}
                                     {if $template->active}
                                         <div class="text-success">{icon("feather/check-square.svg")|noescape}</div>
@@ -60,6 +56,7 @@
                                 {/if}
                             </td>
                             <td>
+                                <input type="hidden" name="template[{$key}][id]" value="1">
                                 {$template->name}
                             </td>
                             <td>{$template->description}</td>

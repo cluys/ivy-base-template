@@ -2,8 +2,9 @@
 @plugin "daisyui" {
     themes: light --default, dark --prefersdark;
 }
-@source "../../../plugins/";
-@source "../../../templates/";
+@source "../../../templates/**/*.latte";
+@source "../../../plugins/**/*.latte";
+
 
 html, body {
     min-height: 100%;

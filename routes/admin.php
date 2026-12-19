@@ -21,13 +21,13 @@ Route::mount('/admin', function () {
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::get('/plugin/catalog', '\Ivy\Plugin\Presentation\Controller\PluginController@catalog')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
-    Route::get('/plugin(/[a-z0-9_-]+)?(/collection)?', '\Ivy\Plugin\Presentation\Controller\PluginController@index')
-        ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::post('/plugin/add', '\Ivy\Plugin\Presentation\Controller\PluginController@add')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::post('/plugin/([a-z0-9_-]+)/delete', '\Ivy\Plugin\Presentation\Controller\PluginController@delete')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::get('/plugin/([a-z0-9_-]+)/status', '\Ivy\Plugin\Presentation\Controller\PluginController@status')
+        ->before('\Ivy\User\Presentation\Controller\AdminController@before');
+    Route::get('/plugins(/[a-z0-9_-]+)?(/collection)?', '\Ivy\Plugin\Presentation\Controller\PluginController@index')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     // -- TEMPLATE index
     Route::post('/template/sync', '\Ivy\Template\Presentation\Controller\TemplateController@sync')
@@ -38,18 +38,16 @@ Route::mount('/admin', function () {
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     Route::post('/template/([a-z0-9_-]+)/delete', '\Ivy\Template\Presentation\Controller\TemplateController@delete')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
-    Route::get('/template/([a-z0-9_-]+)/status', '\Ivy\Template\Presentation\Controller\TemplateController@status')
-        ->before('\Ivy\User\Presentation\Controller\AdminController@before');
-    Route::get('/template', '\Ivy\Template\Presentation\Controller\TemplateController@index')
+    Route::get('/templates', '\Ivy\Template\Presentation\Controller\TemplateController@index')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     // -- SETTING index
     Route::post('/setting/sync', '\Ivy\Setting\Presentation\Controller\SettingController@sync')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
-    Route::get('/setting', '\Ivy\Setting\Presentation\Controller\SettingController@index')
+    Route::get('/settings', '\Ivy\Setting\Presentation\Controller\SettingController@index')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
     // -- INFO index
     Route::post('/info/sync', '\Ivy\Setting\Presentation\Controller\InfoController@sync')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
-    Route::get('/info', '\Ivy\Setting\Presentation\Controller\InfoController@index')
+    Route::get('/infos', '\Ivy\Setting\Presentation\Controller\InfoController@index')
         ->before('\Ivy\User\Presentation\Controller\AdminController@before');
 });
