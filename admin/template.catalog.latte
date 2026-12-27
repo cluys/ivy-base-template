@@ -44,19 +44,7 @@
                                 </p>
                                 {if canEditAsSuperAdmin()}
                                     <div class="card-actions">
-                                        {if $template['model']}
-                                            <form class="block w-full" ts-req="{path('BASE_PATH') . 'admin/template/'.$template['model']->id.'/delete'}" ts-target="target" method="POST" enctype="multipart/form-data">
-                                                {csrf()}
-                                            {button
-                                                    class:'btn btn-block btn-soft btn-primary shadow-none',
-                                                    type:confirm,
-                                                    name:'template_install',
-                                                    text:text('button.uninstall'),
-                                                    id:$key,
-                                                    placeholder:$template['model']->name
-                                                }
-                                            </form>
-                                        {else}
+                                        {if !$template['model']}
                                             <form class="block w-full" method="POST" ts-req="{path('BASE_PATH') . 'admin/template/add'}" ts-data="package={$template['package']}" ts-target="target">
                                                 {csrf()}
                                             {button
@@ -66,6 +54,18 @@
                                                     text:text('button.install'),
                                                     id:$key,
                                                     placeholder:$template['extra']['ivy']['name'] ?? $template['package']
+                                                }
+                                            </form>
+                                        {else}
+                                            <form class="block w-full" ts-req="{path('BASE_PATH') . 'admin/template/'.$template['model']->id.'/delete'}" ts-target="target" method="POST" enctype="multipart/form-data">
+                                                {csrf()}
+                                            {button
+                                                    class:'btn btn-block btn-soft btn-primary shadow-none',
+                                                    type:confirm,
+                                                    name:'template_install',
+                                                    text:text('button.uninstall'),
+                                                    id:$key,
+                                                    placeholder:$template['model']->name
                                                 }
                                             </form>
                                         {/if}
