@@ -8,7 +8,7 @@
             <div class="space-y-4">
                 <h1 class="leading-none text-6xl font-bold">{text('info.infos')}</h1>
 
-                <div n:if="!$infos->isEmpty()" class="overflow-x-auto rounded-box border border-base-content/5">
+                <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 shadow shadow-lg shadow-base-300">
                     <table class="table">
                         <thead>
                         <tr>
@@ -18,7 +18,7 @@
                             <th></th>
                         </tr>
                         </thead>
-                        <tbody>
+                        <tbody n:if="!$infos->isEmpty()">
                         {foreach $infos as $key => $info}
                             {if $info->name}
                                 <tr>
@@ -62,10 +62,14 @@
                             {/if}
                         {/foreach}
                         </tbody>
+                        <tbody n:else>
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                {text('info.none_defined')}
+                            </td>
+                        </tr>
+                        </tbody>
                     </table>
-                </div>
-                <div n:else class="text-center">
-                    {text('info.none_defined')}
                 </div>
 
                 <div>
