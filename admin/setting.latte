@@ -1,5 +1,15 @@
 {extends file('body.latte')}
 
+{define search}
+    {if canEditAsSuperAdmin()}
+        {include file('include/search.latte'),
+        placeholder: text('setting.search'),
+        target: 'tbody',
+        search: null
+        }
+    {/if}
+{/define}
+
 {block main}
     <main class="grow p-4 w-full max-w-5xl mx-auto">
         <form ts-req="{path('BASE_PATH') . 'admin/setting/sync'}" ts-target="target" method="POST" enctype="multipart/form-data">

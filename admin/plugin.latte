@@ -49,7 +49,11 @@
                         <tr>
                             <td>
                                 {if canEditAsSuperAdmin()}
-                                    {button type:switch, name:"plugin[$key][active]", value:$plugin->active}
+                                    {if !$plugin->active}
+                                        {button type:activate, name:"plugin[$key][active]", value:$plugin->active, placeholder:$plugin->name}
+                                    {else}
+                                        {button type:deactivate, name:"plugin[$key][active]", value:$plugin->active, placeholder:$plugin->name}
+                                    {/if}
                                 {else}
                                     {if $plugin->active}
                                         <div class="text-success">{icon("feather/check-square.svg")|noescape}</div>

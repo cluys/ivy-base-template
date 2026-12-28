@@ -1,5 +1,15 @@
 {extends file('body.latte')}
 
+{define search}
+    {if canEditAsSuperAdmin()}
+        {include file('include/search.latte'),
+        placeholder: text('info.search'),
+        target: 'tbody',
+        search: null
+        }
+    {/if}
+{/define}
+
 {block main}
     <main class="grow p-4 w-full max-w-5xl mx-auto">
         <form ts-req="{path('BASE_PATH') . 'admin/info/sync'}" ts-target="target" method="POST" enctype="multipart/form-data">
@@ -88,5 +98,8 @@
 
             </div>
         </form>
+        <div class="border-t border-base-content/5">
+                                {include file('include/pagination.latte'), pagination: $infos->paginationState()}
+                                                </div>
     </main>
 {/block}

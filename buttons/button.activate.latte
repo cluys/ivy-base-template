@@ -1,0 +1,20 @@
+<input class="form-check-input modal-toggle" type="checkbox" role="switch" name="modal_{$name}_{$id ?? $name}"
+       id="modal_{$name}_{$id ?? $name}" value="1" {!empty($value) ? "checked" : ''} >
+
+<div class="modal text-left" role="dialog">
+    <div class="modal-box">
+        <label class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" for="modal_{$name}_{$id ?? $name}">✕</label>
+        <h3 class="text-lg font-bold">{text('modal.activate')}</h3>
+        <p class="py-4">{text('modal.activate_question', ['placeholder' => $placeholder ?? $id])}</p>
+        <div class="modal-action">
+            <label for="modal_{$name}_{$id ?? $name}" class="btn">{text('button.cancel')}</label>
+            <button class="btn btn-primary shadow-none"
+                    name="submit" type="submit" value="activate">{text('button.activate')}
+            </button>
+        </div>
+    </div>
+</div>
+
+<label class="switch" for="modal_{$name}_{$id ?? $name}">
+    <span class="slider"></span>
+</label>
