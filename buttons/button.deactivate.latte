@@ -1,5 +1,5 @@
-<input class="form-check-input modal-toggle" type="checkbox" role="switch" name="modal_{$name}_{$id ?? $name}"
-       id="modal_{$name}_{$id ?? $name}" value="1" {!empty($value) ? "checked" : ''} >
+<input class="form-check-input modal-toggle switch-deactivate" type="checkbox" role="switch" name="modal_{$name}_{$id ?? $name}"
+       id="modal_{$name}_{$id ?? $name}" value="1" {empty($value) ? "checked" : ''} >
 
 <div class="modal text-left" role="dialog">
     <div class="modal-box">

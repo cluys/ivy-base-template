@@ -101,3 +101,19 @@ form.ts-active button[type="submit"] .submit-btn-text,
 form.ts-active label.btn .submit-btn-text{
     @apply invisible;
 }
+
+/* Deactivate switch: looks ON when modal is closed (unchecked) */
+.switch-deactivate:not(:checked) ~ .switch .slider {
+    background-color: var(--color-accent);
+}
+.switch-deactivate:not(:checked) ~ .switch .slider:before {
+    transform: translateX(15px);
+}
+
+/* Deactivate switch: looks OFF when modal is open (checked) */
+.switch-deactivate:checked ~ .switch .slider {
+    background-color: var(--color-base-300);
+}
+.switch-deactivate:checked ~ .switch .slider:before {
+    transform: translateX(0);
+}
